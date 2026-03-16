@@ -26,6 +26,11 @@ const CoursesTypesFilterMenu = ({ onItemMenuSelected }) => {
         name: intl.formatMessage(messages.coursesTypesFilterMenuArchivedCurses),
         value: 'archivedCourses',
       },
+       {
+      id: 'ai-courses',
+      name: 'AI Generated',
+      value: 'aiCourses',
+    },
     ],
     [intl],
   );

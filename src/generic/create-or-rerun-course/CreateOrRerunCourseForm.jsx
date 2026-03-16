@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { useParams } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
+import { getConfig } from '@edx/frontend-platform';
 import classNames from 'classnames';
 import { useSelector } from 'react-redux';
 import {
@@ -31,6 +32,9 @@ const CreateOrRerunCourseForm = ({
   onClickCancel,
 }) => {
   const { courseId } = useParams();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const isAiFlow = params.get('ai') === 'true';
   const savingStatus = useSelector(getSavingStatus);
   const { allowToCreateNewOrg } = useSelector(getStudioHomeData);
   const runFieldReference = useRef(null);
@@ -142,10 +146,35 @@ const CreateOrRerunCourseForm = ({
     disabledStates: [STATEFUL_BUTTON_STATES.pending],
   };
 
-  const handleOnClickCreate = () => {
-    const courseData = isCreateNewCourse ? values : { ...values, sourceCourseKey: courseId };
-    dispatch(updateCreateOrRerunCourseQuery(courseData));
-  };
+const handleOnClickCreate = async () => {
+  const courseData = isCreateNewCourse
+    ? values
+    : { ...values, sourceCourseKey: courseId };
+
+  const result = await dispatch(updateCreateOrRerunCourseQuery(courseData));
+
+  // Check if course was created successfully
+  if (result?.payload?.courseKey) {
+    if (isAiFlow) {
+      // AI Flow - redirect to course creator
+      document.body.style.display = 'none';
+      const params = new URLSearchParams({
+        course_key: result.payload.courseKey,
+        displayName: values.displayName,
+        org: values.org,
+        number: values.number,
+        run: values.run,
+        ai: true,
+      }).toString();
+
+      window.location.href = `http://studio.local.openedx.io:8001/course-creator/?${params}`;
+    } else if (isCreateNewCourse) {
+      // Manual course creation - redirect to course authoring page immediately
+      const courseKey = result.payload.courseKey;
+      window.location.href = `${getConfig().STUDIO_BASE_URL}/course/${courseKey}`;
+    }
+  }
+};
 
   const handleOnClickCancel = () => {
     dispatch(updatePostErrors({}));
@@ -200,6 +229,8 @@ const CreateOrRerunCourseForm = ({
       displayNameFieldReference?.current?.focus();
     }
   }, []);
+
+  
 
   return (
     <div className="create-or-rerun-course-form">

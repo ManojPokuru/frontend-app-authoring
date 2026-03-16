@@ -5,10 +5,23 @@ const messages = defineMessages({
     id: 'course-authoring.studio-home.heading.title',
     defaultMessage: '{studioShortName} home',
   },
+  aiCourseBtnText: {
+  id: 'course-authoring.studio-home.add-ai-course.btn.text',
+  defaultMessage: 'AI course',
+},
   addNewCourseBtnText: {
     id: 'course-authoring.studio-home.add-new-course.btn.text',
     defaultMessage: 'New course',
   },
+  createManually: {
+    id: 'course-authoring.studio-home.create.manual',
+    defaultMessage: 'Create Manually',
+},
+  createWithAI: {
+    id: 'course-authoring.studio-home.create.ai',
+    defaultMessage: 'Create with AI',
+},
+
   addNewLibraryBtnText: {
     id: 'course-authoring.studio-home.add-new-library.btn.text',
     defaultMessage: 'New library',
@@ -45,6 +58,7 @@ const messages = defineMessages({
     id: 'course-authoring.studio-home.btn.re-run.text',
     defaultMessage: 'Re-run course',
   },
+ 
   btnDropDownText: {
     id: 'course-authoring.studio-home.btn.dropdown.text',
     defaultMessage: 'Course actions',

@@ -46,7 +46,7 @@ export function updateCreateOrRerunCourseQuery(courseData) {
       dispatch(updateRedirectUrlObj('url' in response ? response : {}));
       dispatch(updatePostErrors('errMsg' in response ? response : {}));
       dispatch(updateSavingStatus({ status: RequestStatus.SUCCESSFUL }));
-      return true;
+      return { payload: response };  // ← Return the response wrapped in payload
     } catch (error) {
       dispatch(updateSavingStatus({ status: RequestStatus.FAILED }));
       return false;

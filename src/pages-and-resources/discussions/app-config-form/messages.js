@@ -455,6 +455,12 @@ const messages = defineMessages({
     defaultMessage: 'End time (optional)',
     description: 'label for end time field',
   },
+  aiGeneratedFilter: {
+  id: 'authoring.courses.aiGeneratedFilter',
+  defaultMessage: 'AI Generated',
+  description: 'Button label used to filter AI generated courses on the course home page.',
+},
+
 });
 
 export default messages;

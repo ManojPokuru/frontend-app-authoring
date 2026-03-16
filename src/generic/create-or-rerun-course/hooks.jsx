@@ -95,14 +95,16 @@ const useCreateOrRerunCourse = (initialValues) => {
   useEffect(() => {
     setShowErrorBanner(!!postErrors.errMsg);
   }, [postErrors]);
-
-  useEffect(() => {
-    if (createOrRerunCourseSavingStatus === RequestStatus.SUCCESSFUL) {
-      dispatch(updateSavingStatus({ status: '' }));
+useEffect(() => {
+  if (createOrRerunCourseSavingStatus === RequestStatus.SUCCESSFUL) {
+    dispatch(updateSavingStatus({ status: '' }));
+    
+    // Check if we're in AI flow - if so, DON'T navigate here
+    const params = new URLSearchParams(window.location.search);
+    const isAiFlow = params.get('ai') === 'true';
+    
+    if (!isAiFlow) {  // ← Only navigate if NOT in AI flow
       const { url, destinationCourseKey } = redirectUrlObj;
-      // New courses' url to the outline page is provided in the url. However, for course
-      // re-runs the url is /course/. The actual destination for the rer-run's  outline
-      // is in the destionationCourseKey attribute from the api.
       if (url) {
         if (destinationCourseKey) {
           navigate(`${url}${destinationCourseKey}`);
@@ -110,10 +112,11 @@ const useCreateOrRerunCourse = (initialValues) => {
           navigate(url);
         }
       }
-    } else if (createOrRerunCourseSavingStatus === RequestStatus.FAILED) {
-      dispatch(updateSavingStatus({ status: '' }));
     }
-  }, [createOrRerunCourseSavingStatus]);
+  } else if (createOrRerunCourseSavingStatus === RequestStatus.FAILED) {
+    dispatch(updateSavingStatus({ status: '' }));
+  }
+}, [createOrRerunCourseSavingStatus]);
 
   const hasErrorField = (fieldName) => !!errors[fieldName] && !!touched[fieldName];
   const isFormInvalid = Object.keys(errors).length;

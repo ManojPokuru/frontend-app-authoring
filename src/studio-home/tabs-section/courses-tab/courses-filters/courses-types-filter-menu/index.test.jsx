@@ -63,9 +63,13 @@ describe('CoursesTypesFilterMenu', () => {
     const activeCoursesMenuItem = screen.getByText(activeCoursesMenuText);
     const allCoursesMenuItem = screen.getByTestId('item-menu-all-courses');
     const archiveCoursesMenuItem = screen.getByText(archiveCoursesMenuText);
+    const aiCoursesMenuItem = screen.getByTestId('item-menu-ai-courses');
+
     expect(activeCoursesMenuItem).toBeInTheDocument();
     expect(allCoursesMenuItem.textContent).toContain(allCoursesMenuText);
     expect(archiveCoursesMenuItem).toBeInTheDocument();
+    expect(aiCoursesMenuItem).toBeInTheDocument();
+
   });
 
   it('should show an icon when a menu item is selected ', () => {

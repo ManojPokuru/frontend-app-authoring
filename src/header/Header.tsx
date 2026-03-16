@@ -33,6 +33,7 @@ const Header = ({
 }: HeaderProps) => {
   const intl = useIntl();
   const waffleFlags = useWaffleFlags();
+  
 
   const [isShowSearchModalOpen, openSearchModal, closeSearchModal] = useToggle(false);
 
@@ -85,6 +86,7 @@ const Header = ({
         containerProps={containerProps}
         isNewHomePage={waffleFlags.useNewHomePage}
       />
+      
       {meiliSearchEnabled && (
         <SearchModal
           isOpen={isShowSearchModalOpen}

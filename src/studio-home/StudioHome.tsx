@@ -6,11 +6,15 @@ import {
   Layout,
   MailtoLink,
   Row,
+  Dropdown,
 } from '@openedx/paragon';
 import { Add as AddIcon, Error } from '@openedx/paragon/icons';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { StudioFooterSlot } from '@edx/frontend-component-footer';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { getConfig } from '@edx/frontend-platform';
+
+
 
 import Loading from '../generic/Loading';
 import InternetConnectionAlert from '../generic/internet-connection-alert';
@@ -58,6 +62,35 @@ const StudioHome = () => {
     showNewLibraryV2Button,
   } = studioHomeData;
 
+
+  const handleAICourseGenerate = () => {
+  navigate('?ai=true');
+  setShowNewCourseContainer(true);
+};
+
+
+const handleCourseTypeFilterChange = (value) => {
+  const params = new URLSearchParams(location.search);
+
+  // Remove existing filters
+  params.delete('active_only');
+  params.delete('archived_only');
+  params.delete('ai_only');
+
+  if (value === 'activeCourses') {
+    params.set('active_only', 'true');
+  } else if (value === 'archivedCourses') {
+    params.set('archived_only', 'true');
+  } else if (value === 'aiCourses') {
+    params.set('ai_only', 'true');
+  }
+
+  navigate({
+    pathname: location.pathname,
+    search: params.toString(),
+  });
+};
+
   const getHeaderButtons = useCallback(() => {
     const headerButtons: JSX.Element[] = [];
 
@@ -73,16 +106,48 @@ const StudioHome = () => {
 
     if (hasAbilityToCreateNewCourse) {
       headerButtons.push(
-        <Button
-          variant="outline-primary"
-          iconBefore={AddIcon}
-          size="sm"
-          disabled={showNewCourseContainer}
-          onClick={() => setShowNewCourseContainer(true)}
-        >
-          {intl.formatMessage(messages.addNewCourseBtnText)}
-        </Button>,
-      );
+  
+
+
+  );
+    
+
+      headerButtons.push(
+  <Dropdown key="new-course-dropdown">
+    <Dropdown.Toggle
+      variant="outline-primary"
+      size="sm"
+      iconBefore={AddIcon}
+      disabled={showNewCourseContainer}
+      id="new-course-dropdown-toggle"
+    >
+      {intl.formatMessage(messages.addNewCourseBtnText)}
+    </Dropdown.Toggle>
+
+    <Dropdown.Menu>
+      <Dropdown.Item
+  onClick={() => {
+    const params = new URLSearchParams(location.search);
+    params.delete('ai');
+    navigate({
+      pathname: location.pathname,
+      search: params.toString(),
+    });
+    setShowNewCourseContainer(true);
+  }}
+>
+  {intl.formatMessage(messages.createManually)}
+</Dropdown.Item>
+
+      <Dropdown.Item
+        onClick={handleAICourseGenerate}
+      >
+        {intl.formatMessage(messages.createWithAI)}
+      </Dropdown.Item>
+    </Dropdown.Menu>
+  </Dropdown>,
+);
+
     }
 
     if ((showNewLibraryButton && !showV2LibraryURL) || (showV2LibraryURL && showNewLibraryV2Button)) {
@@ -146,12 +211,14 @@ const StudioHome = () => {
             )}
             {isShowOrganizationDropdown && <OrganizationSection />}
             <TabsSection
-              showNewCourseContainer={showNewCourseContainer}
-              onClickNewCourse={() => setShowNewCourseContainer(true)}
-              isShowProcessing={Boolean(isShowProcessing) && !isFiltered}
-              librariesV1Enabled={librariesV1Enabled}
-              librariesV2Enabled={librariesV2Enabled}
-            />
+  showNewCourseContainer={showNewCourseContainer}
+  onClickNewCourse={() => setShowNewCourseContainer(true)}
+  isShowProcessing={Boolean(isShowProcessing) && !isFiltered}
+  librariesV1Enabled={librariesV1Enabled}
+  librariesV2Enabled={librariesV2Enabled}
+  onCourseTypeFilterChange={handleCourseTypeFilterChange}
+/>
+
           </section>
         </Layout.Element>
         <Layout.Element>

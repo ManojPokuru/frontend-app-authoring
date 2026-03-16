@@ -28,9 +28,24 @@ export async function getStudioHomeCourses(search: string) {
  */
 export async function getStudioHomeCoursesV2(search: string, customParams: object): Promise<object> {
   const customParamsFormat = snakeCaseObject(customParams);
-  const { data } = await getAuthenticatedHttpClient().get(`${getApiBaseUrl()}/api/contentstore/v2/home/courses${search}`, { params: customParamsFormat });
+  const params = new URLSearchParams(search);
+  const aiOnly = params.get('ai_only');
+
+  let url = `${getApiBaseUrl()}/api/contentstore/v2/home/courses${search}`;
+
+  // Only switch endpoint for AI filter
+  if (aiOnly === 'true') {
+    url = `${getApiBaseUrl()}/api/custom/v1/courses/${search}`;
+  }
+
+  const { data } = await getAuthenticatedHttpClient().get(url, {
+    params: customParamsFormat,
+  });
+
   return camelCaseObject(data);
 }
+
+
 
 export interface LibraryV1Data {
   displayName: string;

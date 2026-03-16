@@ -31,6 +31,7 @@ const CoursesFilters = ({
     search,
     activeOnly,
     archivedOnly,
+    aiOnly,
     cleanFilters,
   } = studioHomeCoursesParams;
   const [inputSearchValue, setInputSearchValue] = useState('');
@@ -41,6 +42,7 @@ const CoursesFilters = ({
     archivedCourses: { ...baseFilters, archivedOnly: true, activeOnly: undefined },
     activeCourses: { ...baseFilters, activeOnly: true, archivedOnly: undefined },
     allCourses: { ...baseFilters, archivedOnly: undefined, activeOnly: undefined },
+    aiCourses: { ...baseFilters, aiOnly: true, archivedOnly: undefined, activeOnly: undefined },
     azCourses: { ...baseFilters, order: 'display_name' },
     zaCourses: { ...baseFilters, order: '-display_name' },
     newestCourses: { ...baseFilters, order: '-created' },
@@ -54,6 +56,7 @@ const CoursesFilters = ({
       order,
       isFiltered: true,
       archivedOnly,
+      aiOnly,
       activeOnly,
       cleanFilters: false,
     };
